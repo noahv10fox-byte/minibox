@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minibox"
+version = "0.1.0"
+description = "A small Linux container runtime with namespaces, cgroups, and overlayfs."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Ciberespai Team", email = "noahv10fox@gmail.com" }]
+keywords = ["containers", "namespaces", "cgroups", "overlayfs", "oci"]
+
+[project.scripts]
+minibox = "minibox.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
